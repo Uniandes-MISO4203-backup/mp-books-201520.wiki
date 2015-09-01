@@ -176,7 +176,7 @@ En este archivo, en el modelo del objeto Book se debe agregar la información co
                     type: 'String',
                     required: true
                 },{
-                    name: 'publicationDate',  // Nuevo 
+                    name: 'publicationDate',  <!--  Nuevo  -->
                     displayName: 'Publication Date',
                     type: 'Date',
                     required: true
