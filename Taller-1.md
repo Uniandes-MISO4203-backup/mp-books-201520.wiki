@@ -75,3 +75,46 @@ Hasta ahora sólo hemos agregado un atributo a la clase que se encargará del tr
         }
         ...
     }
+
+Para finalizar la modificación en el backend es necesario modificar la clase _converter _para Book; esta clase realiza la conversión entre DTOs y Entidades y tiene diferentes métodos de conversión (full, basic, list y ref - _Ver documentación Arquitectura_). Para este caso sólo se va a modificar los métodos básic y ref para las conversiones DTO to Entity y Entity to DTO.
+
+Para los métodos _basicEntity2DTO _y _basicDTO2Entity_: Se adiciona la línea que realiza el mapeo del nuevo atributo entre entidad al dto y viceversa.
+
+    public abstract class BookConverter {
+
+    
+        private BookConverter() {
+        }
+
+        private static BookDTO basicEntity2DTO(BookEntity entity) {
+            if (entity != null) {
+                BookDTO dto = new BookDTO();
+                dto.setId(entity.getId());
+                dto.setName(entity.getName());
+                dto.setDescription(entity.getDescription());
+                dto.setImage(entity.getImage());
+                dto.setIsbn(entity.getIsbn());
+                dto.setPublicationDate(entity.getPublicationDate()); // Nuevo
+                return dto;
+            } else {
+                return null;
+            }
+        }
+
+    
+        private static BookEntity basicDTO2Entity(BookDTO dto) {
+            if (dto != null) {
+                BookEntity entity = new BookEntity();
+                entity.setId(dto.getId());
+                entity.setName(dto.getName());
+                entity.setDescription(dto.getDescription());
+                entity.setImage(dto.getImage());
+                entity.setIsbn(dto.getIsbn());
+                entity.setPublicationDate(dto.getPublicationDate()); // Nuevo
+                return entity;
+            } else {
+                return null;
+            }
+        }
+    ...
+    }
