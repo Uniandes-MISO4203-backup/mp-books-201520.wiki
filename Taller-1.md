@@ -24,4 +24,8 @@ Para mpbooks  se adicionará la fecha de publicación del libro, usted puede ele
 * Agregar campo en el archivo Converter de Book
 
 
+## Backend
 
+Como se desea agregar un campo a Book,  es necesario agregar un nuevo atributo en la clase BookDTO. Esta clase se encuentra en el paquete dtos del proyecto mp-books.logic, la figura 1 muestra la ubicación del paquete dtos dentro del árbol de proyectos.
+
+![Archivos DTOs](https://goo.gl/9keKMI)
