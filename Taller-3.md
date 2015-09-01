@@ -298,5 +298,21 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                   }
 
 ###Frontend
-* Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla.
+* Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla. Para esto en el archivo product.ctrl.js adicione el siguiente objeto:
+             this.recordActions = {
+             reviews: {
+                    displayName: 'Reviews',
+                    icon: 'list',
+                    class: 'info',
+                    fn: function (record) {
+                        bookSvc.api.get(record.book.id).then(function (data) {
+                            self.detailsMode = true;
+                            $scope.bookRecord = data;
+                        });
+                    },
+                    show: function () {
+                        return !self.detailsMode;
+                    }
+              }};
+              }
 * Adicionar el div que visualizará los Reviews dentro del template del catalogo.
