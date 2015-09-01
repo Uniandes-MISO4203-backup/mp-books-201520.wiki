@@ -26,6 +26,24 @@ Para mpbooks  se adicionará la fecha de publicación del libro, usted puede ele
 
 ## Backend
 
-Como se desea agregar un campo a Book,  es necesario agregar un nuevo atributo en la clase BookDTO. Esta clase se encuentra en el paquete dtos del proyecto mp-books.logic, la figura 1 muestra la ubicación del paquete dtos dentro del árbol de proyectos.
+Como se desea agregar un campo a Book,  es necesario agregar un nuevo atributo en la clase BookDTO. Esta clase se encuentra en el paquete dtos del proyecto mp-books.logic.
 
-![Archivos DTOs](https://drive.google.com/file/d/0B6OEE7egY7XkaUZoeTVlRHN2LU0/view)
+La clase BookDTO al igual que todas las clases DTO, (donde DTO hace alusión a Data Transfer Object) al ser instanciadas generan un objeto que transporta datos que debe viajar a través de la capa de servicios RESTful. Al abrir el archivo BookDTO se adiciona el atributo publicationDate de tipo Date a la clase y se agregan los métodos para acceder y modificar el valor del atributo:  get y set respectivamente, el siguiente fragmento de código muestra la modificación de la clase BookDTO:
+
+    public class BookDTO {
+
+        private Long id;
+        private String name;
+        private String description;
+        private String image;
+        private String isbn;
+        private Date publicationDate;    // Nuevo atributo
+        ...
+        public Date getPublicationDate() {
+          return publicationDate;
+        }
+
+       public void setPublicationDate(Date publicationDate) {
+         this.publicationDate = publicationDate;
+       }
+    }
