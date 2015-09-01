@@ -298,9 +298,11 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                   }
 
 ###Frontend
-* Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla. Para esto en el archivo product.ctrl.js adicione el siguiente objeto:
-             this.recordActions = {
-             reviews: {
+* Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla. Para esto en el archivo product.ctrl.js adicione el siguiente objeto en el array this.recordsActions:
+
+            this.recordActions = {
+                  ...,
+                  reviews: {
                     displayName: 'Reviews',
                     icon: 'list',
                     class: 'info',
@@ -312,7 +314,10 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                     },
                     show: function () {
                         return !self.detailsMode;
-                    }
-              }};
-              }
+                      }
+                    }};
+                  }
+
+* Observe que la característica **fn** del objeto reviews define la función que se debe ejecutar al realizar click sobre el botón de reviews del catálogo. Para este cas, la función realiza el llamado al servicio de libro para obtener un libro según el id asociado. Cuando el servidor devuelva satisfactoriamente el objeto libro, la función pone el modo **detailsMode **en funcionamiento y guarda el objeto del libro en el $scope.
+
 * Adicionar el div que visualizará los Reviews dentro del template del catalogo.
