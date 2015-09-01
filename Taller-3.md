@@ -23,6 +23,68 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 
 
 * Crear la entidad ReviewEntity
+
+        package co.edu.uniandes.csw.marketplace.entities;
+
+        import javax.persistence.Entity;
+        import javax.persistence.GeneratedValue;
+        import javax.persistence.Id;
+        import javax.persistence.ManyToOne;
+
+
+        @Entity
+        public class ReviewEntity {
+    
+        @Id
+        @GeneratedValue(generator = "Review")
+        private Long id;
+        private String name;
+        private String description;
+        private String source;
+    
+        @ManyToOne
+        private BookEntity book;
+
+        public Long getId() {
+        return id;
+        }
+
+        public void setId(Long id) {
+        this.id = id;
+        }
+
+        public String getName() {
+        return name;
+        }
+
+        public void setName(String name) {
+        this.name = name;
+        }
+
+        public String getDescription() {
+         return description;
+        }
+
+        public void setDescription(String description) {
+        this.description = description;
+        }
+
+        public String getSource() {
+          return source;
+        }
+
+        public void setSource(String source) {
+         this.source = source;
+        }
+
+        public BookEntity getBook() {
+         return book;
+        } 
+
+        public void setBook(BookEntity book) {
+        this.book = book;
+        }
+    }
 * Crear el DTO para Review
 * Crear el converter para Review
 
