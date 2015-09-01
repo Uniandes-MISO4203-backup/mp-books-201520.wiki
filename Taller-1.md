@@ -186,3 +186,11 @@ En este archivo, en el modelo del objeto Book se debe agregar la información co
 Finalmente, se realiza _Clean and Build_ al proyecto padre de la aplicación y se ejecuta el proyecto mp-books.web con Glassfish 4. Cómo book es un recurso reservado sólo para proveedores, en nuestro caso se autentica como proveedor y nos dirigimos al recurso /#/book. Una vez allí puede observar que el nuevo atributo, para nuestro caso _publicationDate_ ya está en la galería. 
 
 [Despliegue con PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkTXlNVUNuUW9TdHc/view)
+
+Para el ejemplo se creó un nuevo libro (Ilona llega con la lluvia) en donde el formulario ya tiene el campo PublicationDate de tipo calendario.  
+
+[Creacion PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkZFlBVDktbVJDQVE/view?usp=sharing)
+
+Una vez registrado el libro se verifica que el valor del nuevo atributo se haya persistido en la base de datos, para nuestro caso la tabla Bookentity ahora contiene una columna llamada publicationDate y el nuevo registro del libro Ilona llega con la lluvia.
+
+[BD PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkOVJHaGhrSmY3WUE/view?usp=sharing)
