@@ -182,3 +182,6 @@ En este archivo, en el modelo del objeto Book se debe agregar la información co
                     required: true
                 }]});
     })(window.angular);
+
+
+[Despliegue con PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkTXlNVUNuUW9TdHc/view)
