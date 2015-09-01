@@ -50,3 +50,28 @@ La clase BookDTO al igual que todas las clases DTO, (donde DTO hace alusión a D
 
 
 Hasta ahora sólo hemos agregado un atributo a la clase que se encargará del transporte de los datos entre las capas; es necesario agregar el atributo a la clase _Entity _la cual en ejecución va a hacer un mapeo de los atributos a las tablas de la base de datos. Para nuestro caso el atributo es de tipo _Date_, por lo que se necesita especificar el tipo de formato a persistir, mediante la anotación de JPA _@Temporal_ (TemporalType.xxx), usted puede especificar el tipo de formato. Para este caso sólo vamos a registrar la fecha sin hora, por lo tanto se usa _@Temporal (TemporalType.DATE)_. El siguiente fragmento de código muestra un ejemplo de cómo adicionar el campo _publicationDate _en la entidad. Observe que la entidad también tiene get y set para acceder al valor del atributo.
+
+    @Entity
+    public class BookEntity implements Serializable {
+
+        @Id
+        @GeneratedValue(generator = "Book")
+        private Long id;
+
+        private String name;
+        private String description;
+        private String image;
+        private String isbn;
+    
+        @Temporal(TemporalType.DATE)  // Nuevo a tributo y definición de formato
+        private Date publicationDate;  
+
+        public Date getPublicationDate() {
+            return publicationDate;
+        }
+
+        public void setPublicationDate(Date publicationDate) {
+            this.publicationDate = publicationDate;
+        }
+        ...
+    }
