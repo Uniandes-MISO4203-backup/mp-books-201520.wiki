@@ -86,6 +86,58 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
         }
     }
 * Crear el DTO para Review
+        package co.edu.uniandes.csw.marketplace.dtos;
+
+
+        public class ReviewDTO {
+
+        private Long id;
+        private String name;
+        private String description;
+        private String source;
+        private BookDTO book;
+
+        public Long getId() {
+        return id;
+        }
+
+        public void setId(Long id) {
+         this.id = id;
+        }
+
+        public String getName() {
+         return name;
+        }
+
+        public void setName(String name) {
+         this.name = name;
+        }
+
+        public String getDescription() {
+         return description;
+        }
+
+        public void setDescription(String description) {
+         this.description = description;
+        }
+
+        public String getSource() {
+         return source;
+        }
+
+        public void setSource(String source) {
+         this.source = source;
+        }
+
+        public BookDTO getBook() {
+         return book;
+        }
+
+        public void setBook(BookDTO book) {
+         this.book = book;
+        }
+        }
+
 * Crear el converter para Review
 
 ###Frontend
