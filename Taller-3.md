@@ -222,79 +222,80 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                 }
             }
 
-    /**
-     * @generated
-     */
-    public static ReviewDTO fullEntity2DTO(ReviewEntity entity) {
-        if (entity != null) {
-            ReviewDTO dto = basicEntity2DTO(entity);
-            return dto;
-        } else {
-            return null;
-        }
-    }
+             /**
+                  * @generated
+                  */
+                 public static ReviewDTO fullEntity2DTO(ReviewEntity entity) {
+                     if (entity != null) {
+                         ReviewDTO dto = basicEntity2DTO(entity);
+                         return dto;
+                     } else {
+                         return null;
+                     }
+                 }
 
-    /**
-     * @generated
-     */
-    public static ReviewEntity fullDTO2Entity(ReviewDTO dto) {
-        if (dto != null) {
-            ReviewEntity entity = basicDTO2Entity(dto);
-            return entity;
-        } else {
-            return null;
-        }
-    }
+                 /**
+                  * @generated
+                  */
+                 public static ReviewEntity fullDTO2Entity(ReviewDTO dto) {
+                     if (dto != null) {
+                         ReviewEntity entity = basicDTO2Entity(dto);
+                         return entity;
+                     } else {             
+                         return null;
+                     }
+                 }
 
-    /**
-     * @generated
-     */
+                 /**
+                  * @generated
+                  */
 
-    public static List<ReviewDTO> listEntity2DTO(List<ReviewEntity> entities) {
-        List<ReviewDTO> dtos = new ArrayList<ReviewDTO>();
-        if (entities != null) {
-            for (ReviewEntity entity : entities) {
-                dtos.add(basicEntity2DTO(entity));
-            }
-        }
-        return dtos;
-    }
+                 public static List<ReviewDTO> listEntity2DTO(List<ReviewEntity> entities) {
+                     List<ReviewDTO> dtos = new ArrayList<ReviewDTO>();
+                     if (entities != null) {
+                         for (ReviewEntity entity : entities) {
+                             dtos.add(basicEntity2DTO(entity));
+                         }
+                     }
+                     return dtos;
+                 }
 
-    /**
-     * @generated
-     */
-    public static List<ReviewEntity> listDTO2Entity(List<ReviewDTO> dtos) {
-        List<ReviewEntity> entities = new ArrayList<ReviewEntity>();
-        if (dtos != null) {
-            for (ReviewDTO dto : dtos) {
-                entities.add(basicDTO2Entity(dto));
-            }
-        }
-        return entities;
-    }
+                 /**
+                  * @generated
+                  */
+                 public static List<ReviewEntity> listDTO2Entity(List<ReviewDTO> dtos) {
+                     List<ReviewEntity> entities = new ArrayList<ReviewEntity>();
+                     if (dtos != null) {
+                         for (ReviewDTO dto : dtos) {
+                             entities.add(basicDTO2Entity(dto));
+                         }
+                     }
+                     return entities;
+                 }
 
-    /**
-     * @generated
-     */
-    public static ReviewEntity childDTO2Entity(ReviewDTO dto, BookEntity parent){
-        ReviewEntity entity = basicDTO2Entity(dto);
-        entity.setBook(parent);
-        return entity;
-    }
+                 /**
+                  * @generated
+                  */
+                 public static ReviewEntity childDTO2Entity(ReviewDTO dto, BookEntity parent){
+                     ReviewEntity entity = basicDTO2Entity(dto);
+                     entity.setBook(parent);
+                     return entity;
+                 }
 
-    /**
-     * @generated
-     */
-    public static List<ReviewEntity> childListDTO2Entity(List<ReviewDTO> dtos, BookEntity parent) {
-        List<ReviewEntity> entities = new ArrayList<ReviewEntity>();
-        if (dtos != null) {
-            for (ReviewDTO dto : dtos) {
-                entities.add(childDTO2Entity(dto, parent));
-            }
-        }
-        return entities;
-    }
-}
+                 /**
+                  * @generated
+                  */
+                 public static List<ReviewEntity> childListDTO2Entity(List<ReviewDTO> dtos, BookEntity parent)
+                  {                                                                                  
+                    List<ReviewEntity> entities = new ArrayList<ReviewEntity>();
+                          if (dtos != null) {
+                              for (ReviewDTO dto : dtos) {
+                                  entities.add(childDTO2Entity(dto, parent));
+                              }
+                          }
+                          return entities;
+                      }
+                  }
 
 ###Frontend
 * Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla.
