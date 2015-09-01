@@ -118,3 +118,67 @@ Para los métodos _basicEntity2DTO _y _basicDTO2Entity_: Se adiciona la línea q
         }
     ...
     }
+
+De igual manera, se agrega la línea que realiza el mapeo del nuevo atributo entre entidad al dto para el método de tipo ref. Este método se realiza para enviar los datos de una entidad en una relación maestro detalle o de referencia, por lo tanto cada vez que una entidad diferente a Book que tenga relación con ésta traerá solamente el id, name, image y publicationDate, no traerá los demás atributos.
+
+    public abstract class BookConverter {
+
+    
+        ...
+        public static BookDTO refEntity2DTO(BookEntity entity) {
+            if (entity != null) {
+                BookDTO dto = new BookDTO();
+                dto.setId(entity.getId());
+                dto.setName(entity.getName());
+                dto.setImage(entity.getImage());
+                dto.setPublicationDate(entity.getPublicationDate());  //Nuevo
+
+                return dto;
+            } else {
+                return null;
+            }
+        }
+
+        ...
+    }
+
+## FrontEnd
+Los cambios en el FrontEnd consisten en agregar objetos a los campos del modelo del módulo a modificar (cellPhone, artwork, app, etc) para esto vaya al archivo modulox.mod.js. Para nuestro caso modificamos el módulo book el cual se encuentra en la siguiente ubicación: 
+
+`mp-books/MarketPlace.web/src/main/webapp/src/modules/book/book.mod.js`
+
+En este archivo, en el modelo del objeto Book se debe agregar la información correspondiente a la fecha de publicación como se muestra en el siguiente fragmento de código: 
+
+    (function (ng) {
+        var mod = ng.module('bookModule', ['ngCrud']);
+
+        mod.constant('bookContext', 'books');
+
+        mod.constant('bookModel', {
+            fields: [{
+                    name: 'name',
+                    displayName: 'Name',
+                    type: 'String',
+                    required: true
+                }, {
+                    name: 'description',
+                    displayName: 'Description',
+                    type: 'String',
+                    required: true
+                }, {
+                    name: 'image',
+                    displayName: 'Image',
+                    type: 'Image',
+                    required: true
+                }, {
+                    name: 'isbn',
+                    displayName: 'ISBN-10',
+                    type: 'String',
+                    required: true
+                },{
+                    name: 'publicationDate',  // Nuevo 
+                    displayName: 'Publication Date',
+                    type: 'Date',
+                    required: true
+                }]});
+    })(window.angular);
