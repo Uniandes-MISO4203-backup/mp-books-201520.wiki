@@ -13,5 +13,6 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 * Crear el converter para Review
 
 ###Frontend
-* Adicionar el botón “Reviews” en cada producto del catálogo
-* Adicionar el div que visualizará los Reviews dentro del template del catalogo
+* Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla.
+* Adicionar el div que visualizará los Reviews dentro del template del catalogo.
+
