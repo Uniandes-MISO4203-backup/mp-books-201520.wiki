@@ -8,6 +8,20 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 ###Backend
 
 * Adicionar en la entidad de libro - BookEntity la relación uno a muchos (one to many) hacia las reseñas o reviews junto con sus métodos get y set.
+`@OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ReviewEntity> reviews;
+
+    public List<ReviewEntity> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<ReviewEntity> reviews) {
+        this.reviews = reviews;
+    }
+
+
+`
+
 * Crear la entidad ReviewEntity
 * Crear el DTO para Review
 * Crear el converter para Review
@@ -15,4 +29,3 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 ###Frontend
 * Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla.
 * Adicionar el div que visualizará los Reviews dentro del template del catalogo.
-
