@@ -190,7 +190,7 @@ En este archivo, en el modelo del objeto Book se debe agregar la información co
                 }]});
     })(window.angular);
 ```
-Finalmente, se realiza _Clean and Build_ al proyecto padre de la aplicación y se ejecuta el proyecto mp-books.web con Glassfish 4. Cómo book es un recurso reservado sólo para proveedores, en nuestro caso se autentica como proveedor y nos dirigimos al recurso /#/book. Una vez allí puede observar que el nuevo atributo, para nuestro caso _publicationDate_ ya está en la galería. 
+Finalmente, se realiza _Clean and Build_ al proyecto padre de la aplicación y se ejecuta el proyecto mp-books.web con Glassfish 4. Cómo book es un recurso reservado sólo para proveedores, en nuestro caso se autentica como proveedor y nos dirigimos al recurso **/#/book**. Una vez allí puede observar que el nuevo atributo, para nuestro caso _publicationDate_ ya está en la galería. 
 
 [Despliegue con PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkTXlNVUNuUW9TdHc/view)
 
