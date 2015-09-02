@@ -145,9 +145,9 @@ Usted debe agregar el botón find Cheaper, para esto agregue un nuevo objeto al 
 En el template product.tpl.html dentro de la zona que estructura la visualización del producto, existe la siguiente declaración para pintar botones dinamicamente:
 
 ``` html
-<p class="text-center">
-                <button ng-repeat="(key, action) in ctrl.recordActions" id="{{$parent.$index}}-{{key}}-btn" class="btn btn-{{action.class || 'default'}} btn-sm" ng-show="action.show()" ng-click="action.fn(record)"><span class="glyphicon glyphicon-{{action.icon}}"></span> {{action.displayName}}</button>
-            </p>
+          <p class="text-center">
+                <button ng-repeat="(key, action) in ctrl.recordActions" id="{{$parent.$index}}-{{key}}-btn"                 class="btn btn-{{action.class || 'default'}} btn-sm" ng-show="action.show()" ng-click="action.fn(record)"><span class="glyphicon glyphicon-{{action.icon}}"></span> {{action.displayName}}</button>
+          </p>
 
 ```
 
