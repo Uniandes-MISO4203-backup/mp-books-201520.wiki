@@ -51,7 +51,7 @@ Para mayor información sobre cómo elaborar consultas JPA:
 ### Definición del método de persistencia para getProductCheaper()
 
 Dentro del archivo de persistencia de Producto, usted debe crear un método que reciba el nombre del libro, realice la configuración del parámetro de entrada idBook (id del libro) y posteriormente realice la ejecución del namedQuery. A continuación se muestra el código para la definición del método getProductCheaper() de la clase ProductPersistence
-
+``` java
     public ProductEntity getCheaperProduct (Long idBook){
         try{
             Map<String, Object> params = new HashMap<String, Object>();
@@ -64,7 +64,7 @@ Dentro del archivo de persistencia de Producto, usted debe crear un método que 
             }
         }
 
-
+```
 
 
 Nota: Todas las clases de persistencia heredan de la clase abstracta CrudPersistence que contiene los métodos básicos para las transacciones CRUD a la base de datos y también se encuentran definidos los métodos :
@@ -79,34 +79,35 @@ Para ejecutar el NamedQuery definido anteriormente, el cual va a retornar una li
 ### Agregar método en el archivo de lógica que hace la invocación a la persistencia.
 
 En el archivo ProducLogic usted debe realizar un método que reciba el id del libro y realice la invocación al método de la persistencia creado en el anterior paso. Para esto usted debe realizar la siguiente invocación, tal como se muestra en el siguiente código:
-
+``` java
     public ProductDTO getCheaperProduct(Long idBook){       
         return ProductConverter.fullEntity2DTO(persistence.getCheaperProduct(idBook));
     }
-
+```
 
 
 ### Exponer método en la interfaz IProductLogic
 
 Finalmente, es necesario exponer el método a la interfaz IProductLogic, ya que los servicios RESTful se van a comunicar directamente con ésta interfaz. Por lo anterior usted debe exponer el método tal como se muestra en el siguiente código. Tenga presente que la variable de entrada es idBook.
 
-
+``` java
     public interface IProductLogic { 
        . . . 
        public ProductDTO getCheaperProduct(Long idBook);
     }
-
+```
 
 ### Agregar servicio RESTful para retornar libro más económico
 
 Usted debe ir a la clase de especificación de los servicios RESTFul para la entidad Product (ProductService). En esta clase usted debe crear un método getCheaperProduct. Este método debe tener las anotaciones @GET y  @Path(“/cheapest/{id: \\d+}”). La anotacion @GET indica que el método relacionado responde a peticiones GET de HTTP y @Path indica que el método responde a la url .../products/cheapest/:id. El siguiente código muestra un ejemplo de la implementación del servicio getCheapestProduct el cual simplemente llama al método expuesto en la interfaz anteriormente creada.
 
+``` java
     @GET
     @Path("/cheapest/{id: \\d+}")
     public ProductDTO getCheapestProduct(@PathParam("id") Long idBook) {
         return productLogic.getCheaperProduct(idBook);
     }
- 
+```
 ## Front-End
 
 Los cambios a realizar en el frontend son:
@@ -122,7 +123,10 @@ Al abrir el template product.tpl.html usted puede observar la estructura del cat
 [Detalle template](https://drive.google.com/file/d/0B6OEE7egY7XkMlhjM3Z1alVOZTQ/view?usp=sharing)
 
 Usted debe agregar el botón find Cheaper, para esto agregue un nuevo objeto al array RecordsActions desde el controlador productCtrl ubicado en el archivo product.ctrl.js. Observe que actualmente, ya existe una declaración para el array y contiene el objeto addToCart, por lo tanto, usted debe adicionar un nuevo elemento al array tal como se muestra en el siguiente ejemplo:
-
+``` javascript
+               var self = this;
+               ...
+               this.recordsActions = [ 
                {
                     name: 'findCheaper',
                     displayName: 'Find cheapest',
@@ -135,6 +139,8 @@ Usted debe agregar el botón find Cheaper, para esto agregue un nuevo objeto al 
                         return true;
                     }
               }
+            ]
+```
 En el template product.tpl.html dentro de la zona que estructura la visualización del producto, existe la siguiente declaración para pintar botones dinamicamente:
 
 
