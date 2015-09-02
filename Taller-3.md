@@ -9,6 +9,7 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 
 * Adicionar en la entidad de libro - BookEntity la relación uno a muchos (one to many) hacia las reseñas o reviews junto con sus métodos get y set.
 
+``` java
         @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
         private List<ReviewEntity> reviews;
         public List<ReviewEntity> getReviews() {
@@ -18,12 +19,13 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
         public void setReviews(List<ReviewEntity> reviews) {
             this.reviews = reviews;
         }
+```
     
    
 
 
 * Crear la entidad ReviewEntity
-
+``` java
         package co.edu.uniandes.csw.marketplace.entities;
 
         import javax.persistence.Entity;
@@ -85,7 +87,9 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
         this.book = book;
         }
     }
+```
 * Crear el DTO para Review
+``` java
         package co.edu.uniandes.csw.marketplace.dtos;
 
 
@@ -137,9 +141,9 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
          this.book = book;
         }
         }
-
+```
 * Crear el converter para Review
-
+``` java
         package co.edu.uniandes.csw.marketplace.converters;
 
         import co.edu.uniandes.csw.marketplace.dtos.ReviewDTO;
@@ -296,10 +300,12 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                           return entities;
                       }
                   }
+```
 
 ###Frontend
 * Adicionar el botón “Reviews” en cada producto del catálogo y realizar el llamado a la función que visualiza los reviews en la pantalla. Para esto en el archivo product.ctrl.js adicione el siguiente objeto en el array this.recordsActions:
 
+``` javascript
             this.recordActions = {
                   ...,
                   reviews: {
@@ -317,7 +323,7 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
                       }
                     }};
                   }
-
+```
 * Observe que la característica **fn** del objeto reviews define la función que se debe ejecutar al realizar click sobre el botón de reviews del catálogo. Para este cas, la función realiza el llamado al servicio de libro para obtener un libro según el id asociado. Cuando el servidor devuelva satisfactoriamente el objeto libro, la función pone el modo **detailsMode **en funcionamiento y guarda el objeto del libro en el $scope.
 
 * Adicionar el div que visualizará los Reviews dentro del template del catalogo. En el siguiente enlace usted puede ver la implementación del template.
