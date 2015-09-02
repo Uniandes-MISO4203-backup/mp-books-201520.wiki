@@ -28,11 +28,12 @@ Una NamedQuery es una consulta estática definida que ayuda a mejorar la organiz
 
 Para este caso usted debe crear una NamedQuery dentro del archivo ProductEntity, tal como se muestra en el siguiente código:
 
+``` java
     @Entity
     @NamedQueries({
         @NamedQuery(name = "Product.getByBookName", query = "select u from ProductEntity u WHERE UPPER(u.book.name) like :name"),
         @NamedQuery(name = "Product.getCheaperProduct", query = "select u from ProductEntity u WHERE u.book.id = :idBook order by u.price") })
-
+```
 
 
 Observe que el arreglo NamedQueries puede tener varias NameQuery asociadas a la entidad respectiva. La NameQuery añadida es “Product.getCheaperProduct” y tiene como query la siguiente expresión:
@@ -143,10 +144,12 @@ Usted debe agregar el botón find Cheaper, para esto agregue un nuevo objeto al 
 ```
 En el template product.tpl.html dentro de la zona que estructura la visualización del producto, existe la siguiente declaración para pintar botones dinamicamente:
 
-
+``` html
 <p class="text-center">
                 <button ng-repeat="(key, action) in ctrl.recordActions" id="{{$parent.$index}}-{{key}}-btn" class="btn btn-{{action.class || 'default'}} btn-sm" ng-show="action.show()" ng-click="action.fn(record)"><span class="glyphicon glyphicon-{{action.icon}}"></span> {{action.displayName}}</button>
             </p>
+
+```
 
 La anterior declaración pinta tantos botones como recordActions en el controlador productCtrl existan. Para este caso se pintarán los botones Add to Cart y Find Cheaper, los cuales fueron definidos en el controlador productCtrl.
 
@@ -156,6 +159,7 @@ Una vez usted adicione el botón Find Cheaper, es necesario asociar a éste la f
 
 La función findItem recibe el record actual(producto seleccionado) y realiza el llamado al servicio  findItem definido en el archivo product.svc.js. El servicio findItem realiza un llamado GET (ver documentación restangular ) hacia el recurso cheapest donde se envía el id del libro a consultar por medio de un pathParam. Una vez el servicio cheapest entrega una respuesta, la función findItem del controlador realiza la sobreescritura del atributo records del scope por el producto más económico y se visualiza en el catálogo. A continuación se muestra la implementación para la función en el controlador y para la función del servicio.
 
+``` javascript
     //ProductCtrl.js
     this.findItem = function(record){
                svc.findItem(record.book.id).then(function(book){
@@ -163,8 +167,9 @@ La función findItem recibe el record actual(producto seleccionado) y realiza el
                    $scope.records.push(book);
                });
     };
+```
 
-
+``` javascript
     //Product.svc.js
     mod.service('productService', ['CrudCreator','productContext', function(CrudCreator, context){
             CrudCreator.extendService(this, context);
@@ -172,7 +177,7 @@ La función findItem recibe el record actual(producto seleccionado) y realiza el
                 return this.api.one('cheapest', idBook).get();
             };
      }]);
-
+```
 ### Verificación de la funcionalidad
 
 Una vez realizado los anteriores pasos usted debe hacer Clean and Build del proyecto Maven MarketPlace (Proyecto Padre) y luego ejecutar el proyecto MarketPlace.web con Glassfish. 
