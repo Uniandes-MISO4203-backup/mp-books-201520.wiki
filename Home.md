@@ -12,7 +12,7 @@
 
 # Básico de Javascript y Angular
 
-[Javascript](https://sistemasacademico.uniandes.edu.co/~isis2603/dokuwiki/lib/exe/fetch.php?media=principal:lo_basico_de_javascript.pdf)
+[Javascript](https://sistemasacademico.uniandes.edu.co/~isis2603/dokuwiki/lib/exe/fetch.php?media=principal:tecnologias:angularjs-2.pdf)
 
 [Lo básico de Angular](https://goo.gl/nK8HZE)
 
