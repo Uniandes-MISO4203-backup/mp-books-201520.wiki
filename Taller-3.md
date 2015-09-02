@@ -320,6 +320,6 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 
 * Observe que la característica **fn** del objeto reviews define la función que se debe ejecutar al realizar click sobre el botón de reviews del catálogo. Para este cas, la función realiza el llamado al servicio de libro para obtener un libro según el id asociado. Cuando el servidor devuelva satisfactoriamente el objeto libro, la función pone el modo **detailsMode **en funcionamiento y guarda el objeto del libro en el $scope.
 
-* Adicionar el div que visualizará los Reviews dentro del template del catalogo.
+* Adicionar el div que visualizará los Reviews dentro del template del catalogo. En el siguiente enlace usted puede ver la implementación del template.
 [Div para ver Reviews](https://drive.google.com/file/d/0B16v0tvBKbHkQUpWZzJCZGVDdjg/view?usp=sharing)                  
      
