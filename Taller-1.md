@@ -30,6 +30,7 @@ Como se desea agregar un campo a Book,  es necesario agregar un nuevo atributo e
 
 La clase BookDTO al igual que todas las clases DTO, (donde DTO hace alusión a Data Transfer Object) al ser instanciadas generan un objeto que transporta datos que debe viajar a través de la capa de servicios RESTful. Al abrir el archivo BookDTO se adiciona el atributo publicationDate de tipo Date a la clase y se agregan los métodos para acceder y modificar el valor del atributo:  get y set respectivamente, el siguiente fragmento de código muestra la modificación de la clase BookDTO:
 
+``` java
     public class BookDTO {
 
         private Long id;
@@ -47,10 +48,11 @@ La clase BookDTO al igual que todas las clases DTO, (donde DTO hace alusión a D
          this.publicationDate = publicationDate;
        }
     }
-
+```
 
 Hasta ahora sólo hemos agregado un atributo a la clase que se encargará del transporte de los datos entre las capas; es necesario agregar el atributo a la clase _Entity _la cual en ejecución va a hacer un mapeo de los atributos a las tablas de la base de datos. Para nuestro caso el atributo es de tipo _Date_, por lo que se necesita especificar el tipo de formato a persistir, mediante la anotación de JPA _@Temporal_ (TemporalType.xxx), usted puede especificar el tipo de formato. Para este caso sólo vamos a registrar la fecha sin hora, por lo tanto se usa _@Temporal (TemporalType.DATE)_. El siguiente fragmento de código muestra un ejemplo de cómo adicionar el campo _publicationDate _en la entidad. Observe que la entidad también tiene get y set para acceder al valor del atributo.
 
+``` java
     @Entity
     public class BookEntity implements Serializable {
 
@@ -75,11 +77,12 @@ Hasta ahora sólo hemos agregado un atributo a la clase que se encargará del tr
         }
         ...
     }
-
+```
 Para finalizar la modificación en el backend es necesario modificar la clase _converter _para Book; esta clase realiza la conversión entre DTOs y Entidades y tiene diferentes métodos de conversión (full, basic, list y ref - _Ver documentación Arquitectura_). Para este caso sólo se va a modificar los métodos básic y ref para las conversiones DTO to Entity y Entity to DTO.
 
 Para los métodos _basicEntity2DTO _y _basicDTO2Entity_: Se adiciona la línea que realiza el mapeo del nuevo atributo entre entidad al dto y viceversa.
 
+``` java
     public abstract class BookConverter {
 
     
@@ -118,9 +121,11 @@ Para los métodos _basicEntity2DTO _y _basicDTO2Entity_: Se adiciona la línea q
         }
     ...
     }
+```
 
 De igual manera, se agrega la línea que realiza el mapeo del nuevo atributo entre entidad al dto para el método de tipo ref. Este método se realiza para enviar los datos de una entidad en una relación maestro detalle o de referencia, por lo tanto cada vez que una entidad diferente a Book que tenga relación con ésta traerá solamente el id, name, image y publicationDate, no traerá los demás atributos.
 
+``` java
     public abstract class BookConverter {
 
     
@@ -142,6 +147,7 @@ De igual manera, se agrega la línea que realiza el mapeo del nuevo atributo ent
         ...
     }
 
+```
 ## FrontEnd
 Los cambios en el FrontEnd consisten en agregar objetos a los campos del modelo del módulo a modificar (cellPhone, artwork, app, etc) para esto vaya al archivo modulox.mod.js. Para nuestro caso modificamos el módulo book el cual se encuentra en la siguiente ubicación: 
 
@@ -149,6 +155,7 @@ Los cambios en el FrontEnd consisten en agregar objetos a los campos del modelo 
 
 En este archivo, en el modelo del objeto Book se debe agregar la información correspondiente a la fecha de publicación como se muestra en el siguiente fragmento de código: 
 
+``` javascript
     (function (ng) {
         var mod = ng.module('bookModule', ['ngCrud']);
 
@@ -182,7 +189,7 @@ En este archivo, en el modelo del objeto Book se debe agregar la información co
                     required: true
                 }]});
     })(window.angular);
-
+```
 Finalmente, se realiza _Clean and Build_ al proyecto padre de la aplicación y se ejecuta el proyecto mp-books.web con Glassfish 4. Cómo book es un recurso reservado sólo para proveedores, en nuestro caso se autentica como proveedor y nos dirigimos al recurso /#/book. Una vez allí puede observar que el nuevo atributo, para nuestro caso _publicationDate_ ya está en la galería. 
 
 [Despliegue con PublicationDate](https://drive.google.com/file/d/0B6OEE7egY7XkTXlNVUNuUW9TdHc/view)
