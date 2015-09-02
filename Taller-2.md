@@ -181,7 +181,7 @@ La función findItem recibe el record actual(producto seleccionado) y realiza el
 ### Verificación de la funcionalidad
 
 Una vez realizado los anteriores pasos usted debe hacer Clean and Build del proyecto Maven MarketPlace (Proyecto Padre) y luego ejecutar el proyecto MarketPlace.web con Glassfish. 
-Nota: Para verificar el correcto funcionamiento del servicio usted puede agregar dos productos asociados a un mismo libro pero con diferente proveedor y diferente precio.  Tal como se muestra en la figura 4, debe existir por lo menos dos productos asociados al mismo libro y de diferente proveedor.
+**Nota:** Para verificar el correcto funcionamiento del servicio usted puede agregar dos productos asociados a un mismo libro pero con diferente proveedor y diferente precio.  Tal como se muestra en la siguiente figura, debe existir por lo menos dos productos asociados al mismo libro y de diferente proveedor.
 
 [Despliegue book cheaper](https://drive.google.com/file/d/0B6OEE7egY7XkVW5mUHM4Q3A0TDg/view?usp=sharing)
 
