@@ -326,6 +326,19 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
 ```
 * Observe que la característica **fn** del objeto reviews define la función que se debe ejecutar al realizar click sobre el botón de reviews del catálogo. Para este cas, la función realiza el llamado al servicio de libro para obtener un libro según el id asociado. Cuando el servidor devuelva satisfactoriamente el objeto libro, la función pone el modo **detailsMode **en funcionamiento y guarda el objeto del libro en el $scope.
 
-* Adicionar el div que visualizará los Reviews dentro del template del catalogo. En el siguiente enlace usted puede ver la implementación del template.
-[Div para ver Reviews](https://drive.google.com/file/d/0B16v0tvBKbHkQUpWZzJCZGVDdjg/view?usp=sharing)                  
+* Adicionar el div que visualizará los Reviews dentro del template del catalogo. En el siguiente código html se muestra un div el cual sólo se muestra si la variable ctrl.detailsMode es verdadera. Observe que mediante el comando ng-repeat se pintan todos los reviews asociados a un libro específico. 
+``` html
+<div ng-show="ctrl.detailsMode" ng-if="bookRecord">
+    <div class="panel panel-default">
+        <div class="panel-heading">{{bookRecord.name}}</div>
+        <ul class="list-group" ng-repeat="review in bookRecord.reviews">
+            <li class="list-group-item">
+                {{review.description}} - <em>{{review.source}}</em>
+            </li>
+        </ul>    
+    </div>
+    <a class="btn btn-default" ng-click="ctrl.detailsMode = false" >Back</a>
+</div>
+```
+                
      
