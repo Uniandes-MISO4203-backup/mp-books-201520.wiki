@@ -3,11 +3,11 @@ El propósito de este taller es que el estudiante pueda familiarizarse con la ar
 
 
 ##Desarrollo
-En el contexto del MarketPlace de libros se desea agregar reseñas para cada libro que pertenece al catálogo de productos. Para esto usted debe realizar los siguientes pasos:
+En el contexto del MarketPlace de libros se desea agregar reseñas (_reviews_) para cada libro que pertenece al catálogo de productos. Para esto usted debe realizar los siguientes pasos:
 
 ###Backend
 
-* Adicionar en la entidad de libro - BookEntity la relación uno a muchos (one to many) hacia las reseñas o reviews junto con sus métodos get y set.
+* Adicionar en la entidad de libro - BookEntity la relación **uno a muchos** (one to many) hacia las reseñas o reviews junto con sus métodos get y set.
 
 ``` java
         @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -88,7 +88,7 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
         }
     }
 ```
-* Crear el DTO para Review
+* Crear el DTO para Review. Esta clase permite crear objetos de tipo Review los cuales van a viajar a través de la capa de servicios RESTful.
 ``` java
         package co.edu.uniandes.csw.marketplace.dtos;
 
@@ -142,7 +142,7 @@ En el contexto del MarketPlace de libros se desea agregar reseñas para cada lib
         }
         }
 ```
-* Crear el converter para Review
+* Crear el converter para Review. Este archivo permite realizar la conversión de objetos entidades a objetos DTO.
 ``` java
         package co.edu.uniandes.csw.marketplace.converters;
 
