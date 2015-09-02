@@ -10,7 +10,9 @@
 * [Taller 3](Taller 3)
 
 
-# Presentación básica de Angular
+# Básico de Javascript y Angular
+
+[Javascript](https://sistemasacademico.uniandes.edu.co/~isis2603/dokuwiki/doku.php?id=principal:tecnologias:javascript)
 
 [Lo básico de Angular](https://goo.gl/nK8HZE)
 
