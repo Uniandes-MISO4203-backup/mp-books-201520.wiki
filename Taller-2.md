@@ -160,7 +160,7 @@ Una vez usted adicione el botón Find Cheaper, es necesario asociar a éste la f
 La función findItem recibe el record actual(producto seleccionado) y realiza el llamado al servicio  findItem definido en el archivo product.svc.js. El servicio findItem realiza un llamado GET (ver documentación restangular ) hacia el recurso cheapest donde se envía el id del libro a consultar por medio de un pathParam. Una vez el servicio cheapest entrega una respuesta, la función findItem del controlador realiza la sobreescritura del atributo records del scope por el producto más económico y se visualiza en el catálogo. A continuación se muestra la implementación para la función en el controlador y para la función del servicio.
 
 ``` javascript
-    //ProductCtrl.js
+    //Product.ctrl.js
     this.findItem = function(record){
                svc.findItem(record.book.id).then(function(book){
                    $scope.records = [];
